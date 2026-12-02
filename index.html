@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Productos | Acceso</title>
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body class="pagina-auth">
+  <main class="tarjeta">
+    <h1>Gestor de Productos</h1>
+    <p class="subtitulo">Inicia sesión o crea una cuenta para administrar el inventario.</p>
+
+    <div class="pestanas">
+      <button type="button" class="pestana activa" data-pestana="login">Iniciar sesión</button>
+      <button type="button" class="pestana" data-pestana="registro">Registrarse</button>
+    </div>
+
+    <!-- ===== LOGIN ===== -->
+    <!-- novalidate: así los errores los decide la API y salen debajo de cada campo -->
+    <form id="form-login" class="formulario" novalidate>
+      <div class="campo">
+        <label for="login-email">Correo</label>
+        <input type="email" id="login-email" name="email" autocomplete="email" placeholder="correo@ejemplo.com">
+        <small class="error" data-error="email"></small>
+      </div>
+
+      <div class="campo">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" name="password" autocomplete="current-password">
+        <small class="error" data-error="password"></small>
+      </div>
+
+      <p class="mensaje" data-mensaje role="alert"></p>
+      <button type="submit" class="boton boton-primario">Entrar</button>
+    </form>
+
+    <!-- ===== REGISTRO ===== -->
+    <form id="form-registro" class="formulario oculto" novalidate>
+      <div class="campo">
+        <label for="registro-nombre">Nombre</label>
+        <input type="text" id="registro-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre">
+        <small class="error" data-error="nombre"></small>
+      </div>
+
+      <div class="campo">
+        <label for="registro-email">Correo</label>
+        <input type="email" id="registro-email" name="email" autocomplete="email" placeholder="correo@ejemplo.com">
+        <small class="error" data-error="email"></small>
+      </div>
+
+      <div class="campo">
+        <label for="registro-password">Contraseña</label>
+        <input type="password" id="registro-password" name="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+        <small class="error" data-error="password"></small>
+      </div>
+
+      <p class="mensaje" data-mensaje role="alert"></p>
+      <button type="submit" class="boton boton-primario">Crear cuenta</button>
+    </form>
+  </main>
+
+  <!-- El orden importa: primero la config y la sesión, luego los services y al final la página -->
+  <script src="js/config.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/auth.service.js"></script>
+  <script src="js/pages/index.page.js"></script>
+</body>
+</html>
