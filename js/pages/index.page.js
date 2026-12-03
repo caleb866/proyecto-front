@@ -1,4 +1,5 @@
 // Lógica de index.html: pestañas, login y registro (DOM y eventos)
+// Los errores por campo se pintan con las funciones de js/formularios.js
 
 // Si ya hay una sesión válida, vamos directo a la aplicación
 if (Sesion.estaLogueado()) {
@@ -19,60 +20,6 @@ function mostrarPestana(nombre) {
 pestanas.forEach((pestana) => {
   pestana.addEventListener('click', () => mostrarPestana(pestana.dataset.pestana));
 });
-
-// ---------- Mensajes y errores en el DOM ----------
-
-// Borra los errores y el mensaje de un formulario
-function limpiarErrores(form) {
-  form.querySelectorAll('[data-error]').forEach((el) => (el.textContent = ''));
-  form.querySelectorAll('input').forEach((input) => input.classList.remove('invalido'));
-  mostrarMensaje(form, '', '');
-}
-
-// Muestra un mensaje general del formulario (tipo: 'error' o 'exito')
-function mostrarMensaje(form, texto, tipo) {
-  const mensaje = form.querySelector('[data-mensaje]');
-  mensaje.textContent = texto;
-  mensaje.className = tipo ? `mensaje ${tipo}` : 'mensaje';
-}
-
-// Pone cada error de la API debajo de su campo.
-// errores = { email: 'El correo es obligatorio', password: '...' }
-function mostrarErrores(form, errores) {
-  const sinCampo = [];
-
-  Object.entries(errores).forEach(([campo, texto]) => {
-    const small = form.querySelector(`[data-error="${campo}"]`);
-    const input = form.querySelector(`[name="${campo}"]`);
-
-    if (small) {
-      small.textContent = texto;
-      if (input) input.classList.add('invalido');
-    } else {
-      sinCampo.push(texto); // un error que no pertenece a ningún campo del formulario
-    }
-  });
-
-  if (sinCampo.length > 0) {
-    mostrarMensaje(form, sinCampo.join(' '), 'error');
-  }
-}
-
-// Decide cómo mostrar una respuesta con error de la API
-function mostrarErrorDeApi(form, respuesta) {
-  const datos = respuesta.datos || {};
-
-  if (datos.errores) {
-    mostrarErrores(form, datos.errores); // 400: un mensaje por campo
-  } else {
-    mostrarMensaje(form, datos.mensaje || 'Ocurrió un error inesperado', 'error'); // 401, sin conexión, etc.
-  }
-}
-
-// Bloquea el botón mientras se envía, para evitar envíos dobles
-function bloquearBoton(form, bloqueado) {
-  form.querySelector('button[type="submit"]').disabled = bloqueado;
-}
 
 // ---------- Login ----------
 formLogin.addEventListener('submit', async (evento) => {

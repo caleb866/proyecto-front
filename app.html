@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Productos | Inventario</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-contenido">
+      <h1>Gestor de Productos</h1>
+      <div class="barra-usuario">
+        <span id="usuario-email"></span>
+        <button type="button" id="btn-salir" class="boton boton-secundario boton-pequeno">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-lista">
+      <h2>Inventario</h2>
+      <button type="button" id="btn-nuevo" class="boton boton-primario">+ Nuevo producto</button>
+    </div>
+
+    <!-- Avisos de éxito o error -->
+    <p id="aviso" class="aviso oculto" role="status"></p>
+
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos"></tbody>
+      </table>
+    </div>
+    <p id="estado-lista" class="estado-lista"></p>
+  </main>
+
+  <!-- ===== Ventana para crear o editar un producto ===== -->
+  <div id="modal-producto" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caja">
+      <h2 id="modal-titulo">Nuevo producto</h2>
+
+      <!-- novalidate: los errores los decide la API y salen debajo de cada campo -->
+      <form id="form-producto" class="formulario" novalidate>
+        <div class="campo">
+          <label for="producto-nombre">Nombre</label>
+          <input type="text" id="producto-nombre" name="nombre" placeholder="Ej: Teclado mecánico">
+          <small class="error" data-error="nombre"></small>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo">
+            <label for="producto-precio">Precio</label>
+            <input type="number" id="producto-precio" name="precio" step="any" placeholder="0">
+            <small class="error" data-error="precio"></small>
+          </div>
+
+          <div class="campo">
+            <label for="producto-stock">Stock</label>
+            <input type="number" id="producto-stock" name="stock" step="1" placeholder="0">
+            <small class="error" data-error="stock"></small>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="producto-categoria">Categoría (opcional)</label>
+          <input type="text" id="producto-categoria" name="categoria" placeholder="Ej: Periféricos">
+          <small class="error" data-error="categoria"></small>
+        </div>
+
+        <p class="mensaje" data-mensaje role="alert"></p>
+
+        <div class="acciones-form">
+          <button type="button" id="btn-cancelar" class="boton boton-secundario">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Ventana para confirmar que se elimina un producto ===== -->
+  <div id="modal-eliminar" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="eliminar-titulo">
+    <div class="modal-caja">
+      <h2 id="eliminar-titulo">Eliminar producto</h2>
+      <p id="texto-eliminar"></p>
+      <div class="acciones-form">
+        <button type="button" id="btn-cancelar-eliminar" class="boton boton-secundario">Cancelar</button>
+        <button type="button" id="btn-confirmar-eliminar" class="boton boton-peligro">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- El orden importa: primero la config y la sesión, luego los services y al final la página -->
+  <script src="js/config.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/productos.service.js"></script>
+  <script src="js/formularios.js"></script>
+  <script src="js/pages/app.page.js"></script>
+</body>
+</html>

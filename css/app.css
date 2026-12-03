@@ -1,0 +1,167 @@
+/* ===== Barra superior ===== */
+.barra {
+  background: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.barra-contenido {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.barra h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.barra-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-suave);
+}
+
+/* ===== Contenido ===== */
+.contenedor {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.encabezado-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.encabezado-lista h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* ===== Avisos ===== */
+.aviso {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radio);
+  font-size: 0.92rem;
+}
+
+.aviso.exito {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.aviso.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ===== Tabla ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+  background: var(--color-tarjeta);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.tabla {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-suave);
+  background: #f8fafc;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.control-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.control-stock span {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.estado-lista {
+  margin: 0;
+  padding: 1rem 0;
+  text-align: center;
+  color: var(--color-suave);
+}
+
+.estado-lista:empty {
+  display: none;
+}
+
+/* ===== Ventanas (modales) ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.modal-caja {
+  width: 100%;
+  max-width: 440px;
+  padding: 1.5rem;
+  background: var(--color-tarjeta);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+}
+
+.modal-caja h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.acciones-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
