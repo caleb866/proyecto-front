@@ -51,7 +51,7 @@ formRegistro.addEventListener('submit', async (evento) => {
 
   bloquearBoton(formRegistro, false);
 
-  if (respuesta.ok) {
+     if (respuesta.ok) {
     // Pasamos a la pestaña de login con el correo ya escrito
     formRegistro.reset();
     limpiarErrores(formLogin);

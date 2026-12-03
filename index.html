@@ -3,12 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestor de Productos | Acceso</title>
+  <title>StoreManager | Acceso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/base.css">
 </head>
 <body class="pagina-auth">
+  <aside class="auth-lateral">
+    <div class="marca"><span class="marca-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5-3h13L20 7M4 7v13h16V7M4 7h16M9 20v-6h6v6"/></svg></span>StoreManager</div>
+    <div>
+      <h2>Tu tienda, siempre en orden.</h2>
+      <p>Controla tu inventario, el stock y el valor de tus productos desde un solo lugar.</p>
+    </div>
+    <small>Proyecto final de APIs</small>
+  </aside>
+
+  <div class="auth-principal">
   <main class="tarjeta">
-    <h1>Gestor de Productos</h1>
+    <h1>Bienvenido</h1>
     <p class="subtitulo">Inicia sesión o crea una cuenta para administrar el inventario.</p>
 
     <div class="pestanas">
@@ -29,6 +42,12 @@
         <label for="login-password">Contraseña</label>
         <input type="password" id="login-password" name="password" autocomplete="current-password">
         <small class="error" data-error="password"></small>
+      </div>
+      
+      <div class="campo">
+        <label for="registro-codigo">Código de administrador (opcional)</label>
+        <input type="password" id="registro-codigo" name="codigoAdmin" autocomplete="off" placeholder="Déjalo vacío si eres usuario">
+        <small class="error" data-error="codigoAdmin"></small>
       </div>
 
       <p class="mensaje" data-mensaje role="alert"></p>
@@ -59,9 +78,9 @@
       <button type="submit" class="boton boton-primario">Crear cuenta</button>
     </form>
   </main>
+  </div>
 
   <!-- El orden importa: primero la config y la sesión, luego los services y al final la página -->
-    <!-- El orden importa: primero la config y la sesión, luego los services y al final la página -->
   <script src="js/config.js"></script>
   <script src="js/sesion.js"></script>
   <script src="js/services/api.js"></script>

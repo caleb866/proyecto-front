@@ -3,47 +3,169 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestor de Productos | Inventario</title>
+  <title>StoreManager | Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="barra">
-    <div class="barra-contenido">
-      <h1>Gestor de Productos</h1>
-      <div class="barra-usuario">
-        <span id="usuario-email"></span>
-        <button type="button" id="btn-salir" class="boton boton-secundario boton-pequeno">Cerrar sesión</button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 7l1.5-3h13L20 7M4 7v13h16V7M4 7h16M9 20v-6h6v6"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+    <symbol id="i-cajas" viewBox="0 0 24 24"><path d="M3 20h8v-8H3zM13 20h8v-8h-8zM8 12V4h8v8"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.1a1 1 0 0 0 1-.8L21 7H6"/></symbol>
+    <symbol id="i-ventas" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+    <symbol id="i-config" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-dinero" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="marca"><span class="marca-logo"><svg class="icono"><use href="#i-tienda"/></svg></span>StoreManager</div>
+
+      <nav class="nav" aria-label="Principal">
+      <button type="button" class="nav-item activo" data-vista="inicio"><svg class="icono"><use href="#i-inicio"/></svg>Inicio</button>
+      <button type="button" class="nav-item" data-vista="inventario"><svg class="icono"><use href="#i-cajas"/></svg>Inventario</button>
+      <button type="button" class="nav-item" data-vista="tienda"><svg class="icono"><use href="#i-tienda"/></svg>Tienda</button>
+      <button type="button" class="nav-item" data-vista="carrito"><svg class="icono"><use href="#i-carrito"/></svg>Carrito</button>
+      <button type="button" class="nav-item" data-vista="ventas"><svg class="icono"><use href="#i-ventas"/></svg>Ventas</button>
+      <button type="button" class="nav-item" data-vista="config"><svg class="icono"><use href="#i-config"/></svg>Configuración</button>
+      </nav>
+
+      <div class="sidebar-pie">
+        <div class="ayuda"><strong>¿Necesitas ayuda?</strong>Consulta la guía rápida de StoreManager.</div>
+        <div class="usuario-caja">
+          <span id="usuario-email"></span>
+          <button type="button" id="btn-salir" class="btn-icono" title="Cerrar sesión" aria-label="Cerrar sesión"><svg class="icono"><use href="#i-salir"/></svg></button>
+        </div>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main class="contenedor">
-    <div class="encabezado-lista">
-      <h2>Inventario</h2>
-      <button type="button" id="btn-nuevo" class="boton boton-primario">+ Nuevo producto</button>
-    </div>
+    <main class="contenido">
+      <button type="button" id="btn-menu" class="boton boton-secundario btn-menu" aria-label="Abrir menú"><svg class="icono"><use href="#i-menu"/></svg>Menú</button>
 
-    <!-- Avisos de éxito o error -->
-    <p id="aviso" class="aviso oculto" role="status"></p>
+      <!-- Avisos de éxito o error -->
+      <p id="aviso" class="aviso oculto" role="status"></p>
 
-    <div class="tabla-contenedor">
-      <table class="tabla">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Categoría</th>
-            <th>Precio</th>
-            <th>Stock</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="tabla-productos"></tbody>
-      </table>
-    </div>
-    <p id="estado-lista" class="estado-lista"></p>
-  </main>
+      <!-- ===== INICIO ===== -->
+      <section id="vista-inicio" class="vista">
+        <h1 class="vista-titulo" id="saludo">¡Hola!</h1>
+        <p class="vista-sub" id="saludo-fecha"></p>
+
+        <div class="panel franja-fecha">
+          <div><small>Fecha actual</small><strong id="fecha-actual"></strong></div>
+          <span class="pastilla" id="estado-tienda"><svg class="icono" style="width:1rem;height:1rem"><use href="#i-check"/></svg>Todo en orden</span>
+        </div>
+
+        <div class="resumen">
+      <article class="panel stat">
+        <span class="stat-icono"><svg class="icono"><use href="#i-cajas"/></svg></span>
+        <p class="stat-etiqueta">Total de productos</p>
+        <p class="stat-valor" id="stat-total">0</p>
+        <p class="stat-nota">Registrados en el inventario</p>
+      </article>
+      <article class="panel stat atencion">
+        <span class="stat-icono"><svg class="icono"><use href="#i-alerta"/></svg></span>
+        <p class="stat-etiqueta">Productos con poco stock</p>
+        <p class="stat-valor" id="stat-bajo">0</p>
+        <p class="stat-nota">Requieren atención</p>
+      </article>
+      <article class="panel stat">
+        <span class="stat-icono"><svg class="icono"><use href="#i-dinero"/></svg></span>
+        <p class="stat-etiqueta">Valor del inventario</p>
+        <p class="stat-valor" id="stat-valor">0</p>
+        <p class="stat-nota">Precio por stock</p>
+      </article>
+      <article class="panel stat">
+        <span class="stat-icono"><svg class="icono"><use href="#i-etiqueta"/></svg></span>
+        <p class="stat-etiqueta">Categorías</p>
+        <p class="stat-valor" id="stat-categorias">0</p>
+        <p class="stat-nota">En uso</p>
+      </article>
+        </div>
+
+        <section class="panel recientes">
+          <div class="recientes-cab">
+            <h2>Productos recientes</h2>
+            <button type="button" class="enlace" data-vista="inventario">Ver inventario →</button>
+          </div>
+          <div id="lista-recientes"></div>
+        </section>
+      </section>
+
+      <!-- ===== INVENTARIO (CRUD) ===== -->
+      <section id="vista-inventario" class="vista oculto">
+        <div class="cabecera">
+          <div>
+            <h1 class="vista-titulo">Inventario</h1>
+            <p class="vista-sub">Crea, edita y ajusta el stock de tus productos.</p>
+          </div>
+          <button type="button" id="btn-nuevo" class="boton boton-primario"><svg class="icono"><use href="#i-mas"/></svg>Nuevo producto</button>
+        </div>
+
+        <div class="buscador" style="margin-bottom:1rem">
+          <svg class="icono"><use href="#i-buscar"/></svg>
+          <input type="search" id="buscador" placeholder="Buscar por nombre o categoría" aria-label="Buscar producto">
+        </div>
+
+        <div class="panel tabla-contenedor">
+          <table class="tabla">
+            <thead>
+              <tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla-productos"></tbody>
+          </table>
+          <p id="estado-lista" class="estado-lista"></p>
+        </div>
+      </section>
+
+      <!-- ===== TIENDA (catálogo de solo lectura) ===== -->
+      <section id="vista-tienda" class="vista oculto">
+        <h1 class="vista-titulo">Tienda</h1>
+        <p class="vista-sub">Así se ve tu catálogo con los productos del inventario.</p>
+        <div class="rejilla" id="rejilla-tienda"></div>
+      </section>
+
+    <section id="vista-carrito" class="vista oculto">
+      <h1 class="vista-titulo">Carrito</h1>
+      <p class="vista-sub">Aquí armarás las compras de tus clientes.</p>
+      <div class="panel vacio">
+        <span class="stat-icono"><svg class="icono"><use href="#i-carrito"/></svg></span>
+        <h2>Próximamente</h2>
+        <p>Este módulo todavía no tiene endpoints en la API.</p>
+      </div>
+    </section>
+    <section id="vista-ventas" class="vista oculto">
+      <h1 class="vista-titulo">Ventas</h1>
+      <p class="vista-sub">Aquí verás el historial de ventas.</p>
+      <div class="panel vacio">
+        <span class="stat-icono"><svg class="icono"><use href="#i-ventas"/></svg></span>
+        <h2>Próximamente</h2>
+        <p>Este módulo todavía no tiene endpoints en la API.</p>
+      </div>
+    </section>
+
+      <!-- ===== CONFIGURACIÓN ===== -->
+      <section id="vista-config" class="vista oculto">
+        <h1 class="vista-titulo">Configuración</h1>
+        <p class="vista-sub">Datos de tu sesión actual.</p>
+        <div class="panel config-lista">
+          <div class="config-fila"><span>Correo</span><strong id="config-email"></strong></div>
+          <div class="config-fila"><span>Rol</span><strong id="config-rol"></strong></div>
+          <div class="config-fila"><span>Sesión vence</span><strong id="config-exp"></strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- ===== Ventana para crear o editar un producto ===== -->
   <div id="modal-producto" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
