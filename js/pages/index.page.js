@@ -21,6 +21,17 @@ pestanas.forEach((pestana) => {
   pestana.addEventListener('click', () => mostrarPestana(pestana.dataset.pestana));
 });
 
+// ---------- Tipo de cuenta (solo en el registro) ----------
+// El código de administrador solo aparece si eliges "Administrador"
+const selectorRol = document.getElementById('registro-rol');
+const campoCodigo = document.getElementById('campo-codigo');
+
+selectorRol.addEventListener('change', () => {
+  const quiereAdmin = selectorRol.value === 'admin';
+  campoCodigo.classList.toggle('oculto', !quiereAdmin);
+  if (!quiereAdmin) formRegistro.querySelector('[name="codigoAdmin"]').value = '';
+});
+
 // ---------- Login ----------
 formLogin.addEventListener('submit', async (evento) => {
   evento.preventDefault();
@@ -46,14 +57,15 @@ formRegistro.addEventListener('submit', async (evento) => {
   limpiarErrores(formRegistro);
   bloquearBoton(formRegistro, true);
 
-  const datos = Object.fromEntries(new FormData(formRegistro)); // { nombre, email, password }
+  const datos = Object.fromEntries(new FormData(formRegistro)); // { nombre, email, password, rol, codigoAdmin }
   const respuesta = await AuthService.registrar(datos);
 
   bloquearBoton(formRegistro, false);
 
-     if (respuesta.ok) {
+  if (respuesta.ok) {
     // Pasamos a la pestaña de login con el correo ya escrito
     formRegistro.reset();
+    campoCodigo.classList.add('oculto');
     limpiarErrores(formLogin);
     formLogin.querySelector('[name="email"]').value = datos.email;
     mostrarPestana('login');

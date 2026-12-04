@@ -29,7 +29,7 @@
       <button type="button" class="pestana" data-pestana="registro">Registrarse</button>
     </div>
 
-    <!-- ===== LOGIN ===== -->
+    <!-- ===== LOGIN (solo correo y contraseña) ===== -->
     <!-- novalidate: así los errores los decide la API y salen debajo de cada campo -->
     <form id="form-login" class="formulario" novalidate>
       <div class="campo">
@@ -43,18 +43,12 @@
         <input type="password" id="login-password" name="password" autocomplete="current-password">
         <small class="error" data-error="password"></small>
       </div>
-      
-      <div class="campo">
-        <label for="registro-codigo">Código de administrador (opcional)</label>
-        <input type="password" id="registro-codigo" name="codigoAdmin" autocomplete="off" placeholder="Déjalo vacío si eres usuario">
-        <small class="error" data-error="codigoAdmin"></small>
-      </div>
 
       <p class="mensaje" data-mensaje role="alert"></p>
       <button type="submit" class="boton boton-primario">Entrar</button>
     </form>
 
-    <!-- ===== REGISTRO ===== -->
+    <!-- ===== REGISTRO (aquí se escoge el tipo de cuenta) ===== -->
     <form id="form-registro" class="formulario oculto" novalidate>
       <div class="campo">
         <label for="registro-nombre">Nombre</label>
@@ -72,6 +66,21 @@
         <label for="registro-password">Contraseña</label>
         <input type="password" id="registro-password" name="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
         <small class="error" data-error="password"></small>
+      </div>
+
+      <div class="campo">
+        <label for="registro-rol">Tipo de cuenta</label>
+        <select id="registro-rol" name="rol">
+          <option value="usuario">Usuario (ver y editar)</option>
+          <option value="admin">Administrador (acceso total)</option>
+        </select>
+        <small class="error" data-error="rol"></small>
+      </div>
+
+      <div class="campo oculto" id="campo-codigo">
+        <label for="registro-codigo">Código de administrador</label>
+        <input type="password" id="registro-codigo" name="codigoAdmin" autocomplete="off" placeholder="Pídeselo al dueño de la tienda">
+        <small class="error" data-error="codigoAdmin"></small>
       </div>
 
       <p class="mensaje" data-mensaje role="alert"></p>
