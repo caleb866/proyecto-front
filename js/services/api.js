@@ -1,10 +1,7 @@
 // Única función que hace fetch en todo el proyecto.
 // Los demás services (auth, productos) la usan.
-//
+
 // Devuelve siempre un objeto: { ok, status, datos }
-//   ok     -> true si la API respondió 2xx
-//   status -> código HTTP (0 si no se pudo conectar)
-//   datos  -> el JSON que respondió la API (null si no hay cuerpo, como en el 204)
 
 async function peticion(ruta, { metodo = 'GET', body, conToken = false } = {}) {
   const headers = {};
